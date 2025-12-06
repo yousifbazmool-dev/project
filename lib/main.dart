@@ -1,84 +1,104 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(const MyTasbeehApp());
+  runApp(const MyApp());
 }
 
-class MyTasbeehApp extends StatelessWidget {
-  const MyTasbeehApp({super.key});
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'المسبحة الإلكترونية',
-      theme: ThemeData(
-        primarySwatch: Colors.teal,
-        scaffoldBackgroundColor: const Color(0xFFE0F7FA),
-        fontFamily: 'Arial',
-      ),
-      home: const TasbeehScreen(),
-    );
-  }
-}
-
-class TasbeehScreen extends StatefulWidget {
-  const TasbeehScreen({super.key});
-
-  @override
-  State<TasbeehScreen> createState() => _TasbeehScreenState();
-}
-
-class _TasbeehScreenState extends State<TasbeehScreen> {
-  int subhanCount = 0;
-  int hamdCount = 0;
-  int akbarCount = 0;
-
-  void _incrementSubhan() => setState(() => subhanCount++);
-  void _incrementHamd() => setState(() => hamdCount++);
-  void _incrementAkbar() => setState(() => akbarCount++);
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.teal.shade100,
-        elevation: 0,
-        centerTitle: true,
-        title: const Text(
-          '🌿 المسبحة الإلكترونية',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.black87,
+      home: Scaffold(
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF2C3E50), Color(0xFF4CA1AF)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
           ),
-        ),
-      ),
-      body: SingleChildScrollView(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+          child: SafeArea(
             child: Column(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                _buildTasbeehCard(
-                  title: 'سبحان الله',
-                  count: subhanCount,
-                  color: Colors.blueAccent,
-                  onPressed: _incrementSubhan,
+                Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.4),
+                        blurRadius: 15,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
+                  ),
+                  child: const CircleAvatar(
+                    radius: 70.0,
+                    backgroundImage: AssetImage(
+                      'images/ReLens-ReLens_Image__2024-06-18_19_49_003000x4000.jpg',
+                    ),
+                  ),
                 ),
-                const SizedBox(height: 20),
-                _buildTasbeehCard(
-                  title: 'الحمد لله',
-                  count: hamdCount,
-                  color: Colors.green,
-                  onPressed: _incrementHamd,
+                const SizedBox(height: 15),
+                const Text(
+                  'يوسف بازمول',
+                  style: TextStyle(
+                    fontSize: 38.0,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: 'Cairo',
+                  ),
                 ),
-                const SizedBox(height: 20),
-                _buildTasbeehCard(
-                  title: 'الله أكبر',
-                  count: akbarCount,
-                  color: Colors.deepOrange,
-                  onPressed: _incrementAkbar,
+                const Text(
+                  'مبرمج تطبيقات',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 22.0,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 15),
+                Container(
+                  width: 220.0,
+                  child: const Divider(color: Colors.white54, thickness: 1),
+                ),
+                const SizedBox(height: 10),
+
+                buildCard(Icons.phone, '+967 773 278 385'),
+                buildCard(Icons.email, 'yousifbazmool.com'),
+
+                const SizedBox(height: 15),
+
+                const Text(
+                  'مهاراتي',
+                  style: TextStyle(
+                    fontSize: 24,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: const [
+                    SkillIcon(icon: Icons.flutter_dash, label: 'Flutter'),
+                    SkillIcon(icon: Icons.code, label: 'Python'),
+                    SkillIcon(icon: Icons.web, label: 'HTML'),
+                  ],
+                ),
+
+                const SizedBox(height: 25),
+                const Text(
+                  '"استمر في التعلم، فكل سطر كود يقربك من هدفك"',
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Colors.white70,
+                    fontStyle: FontStyle.italic,
+                  ),
                 ),
               ],
             ),
@@ -88,62 +108,44 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
     );
   }
 
-  Widget _buildTasbeehCard({
-    required String title,
-    required int count,
-    required Color color,
-    required VoidCallback onPressed,
-  }) {
+  static Card buildCard(IconData icon, String text) {
     return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 8.0),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       elevation: 5,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      color: Colors.white,
-      child: Padding(
-        padding: const EdgeInsets.all(20.0),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-                color: color,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(
-              '$count',
-              style: const TextStyle(
-                fontSize: 40,
-                fontWeight: FontWeight.bold,
-                color: Colors.black87,
-              ),
-            ),
-            const SizedBox(height: 15),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: color,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 50,
-                  vertical: 14,
-                ),
-              ),
-              onPressed: onPressed,
-              child: const Text(
-                'اضغط',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ],
+      child: ListTile(
+        leading: Icon(icon, color: Colors.cyan),
+        title: Text(
+          text,
+          style: const TextStyle(color: Colors.black87, fontSize: 20.0),
         ),
+      ),
+    );
+  }
+}
+
+class SkillIcon extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  const SkillIcon({super.key, required this.icon, required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      child: Column(
+        children: [
+          CircleAvatar(
+            backgroundColor: Colors.white24,
+            radius: 28,
+            child: Icon(icon, color: Colors.cyanAccent, size: 32),
+          ),
+          const SizedBox(height: 5),
+          Text(
+            label,
+            style: const TextStyle(color: Colors.white, fontSize: 16),
+          ),
+        ],
       ),
     );
   }
